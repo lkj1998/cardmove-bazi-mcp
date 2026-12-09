@@ -7,7 +7,7 @@ import { lookupIChingHexagram } from "./iching.mjs";
 
 const SERVER_INFO = {
   name: "cardmove-bazi-mcp",
-  version: "1.0.0",
+  version: "1.1.0",
 };
 
 const SUPPORTED_PROTOCOLS = new Set(["2024-11-05", "2025-03-26", "2025-06-18"]);

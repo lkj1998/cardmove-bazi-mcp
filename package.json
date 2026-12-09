@@ -9,14 +9,14 @@
   "homepage": "https://nextmove.im/docs/en/features/open-api",
   "repository": {
     "type": "git",
-    "url": "https://github.com/lkj1998/cardmove-bazi-mcp.git"
+    "url": "git+https://github.com/lkj1998/cardmove-bazi-mcp.git"
   },
   "bugs": {
     "url": "https://github.com/lkj1998/cardmove-bazi-mcp/issues"
   },
   "bin": {
-    "cardmove-bazi-mcp": "./src/server.mjs",
-    "cardmove-bazi": "./src/cli.mjs"
+    "cardmove-bazi-mcp": "src/server.mjs",
+    "cardmove-bazi": "src/cli.mjs"
   },
   "exports": {
     ".": "./src/index.mjs"
