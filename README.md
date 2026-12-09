@@ -3,6 +3,7 @@
 > **Stop LLMs from hallucinating BaZi charts, Qi Men Dun Jia Nine Palaces, I Ching hexagrams, and Chinese Lunar dates.**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-amber.svg)](./LICENSE)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25019485.svg)](https://doi.org/10.5281/zenodo.25019485)
 [![Node.js >= 20](https://img.shields.io/badge/Node.js-%3E%3D20-brightgreen.svg)](https://nodejs.org/)
 [![MCP Compatible](https://img.shields.io/badge/MCP-2024--11--05%20%7C%202025--03--26-blue.svg)](https://modelcontextprotocol.io/)
 [![cardmove-bazi-mcp MCP server – quality and maintenance score on Glama](https://glama.ai/mcp/servers/lkj1998/cardmove-bazi-mcp/badges/score.svg)](https://glama.ai/mcp/servers/lkj1998/cardmove-bazi-mcp)
