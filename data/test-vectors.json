@@ -1,6 +1,7 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "source": "https://nextmove.im/methodology",
+  "benchmark": "https://nextmove.im/methodology/benchmark",
   "calculator": "https://nextmove.im/bazi/calculator",
   "license": "MIT",
   "equationOfTimeModel": {
@@ -223,6 +224,54 @@
       "expectedApparentSolarClock": "01:50:23",
       "expectedPillars": { "year": "乙巳", "month": "丙戌", "day": "乙亥", "hour": "丁丑" },
       "referenceUrl": "https://nextmove.im/bazi/calculator#time-boundary-examples"
+    },
+    {
+      "id": "hk-2027-02-04-0930-lichun-before",
+      "category": "2027-dingwei-lichun-boundary",
+      "location": "Hong Kong (16 min before 2027 Li Chun 09:46:18 UTC+8)",
+      "timeZone": "Asia/Hong_Kong",
+      "utcOffsetMinutes": 480,
+      "longitudeDeg": 114.169,
+      "recordedLocal": "2027-02-04T09:30:00",
+      "expectedApparentSolarClock": "08:52:34",
+      "expectedPillars": { "year": "丙午", "month": "辛丑", "day": "甲寅", "hour": "戊辰" },
+      "referenceUrl": "https://nextmove.im/solar-terms#solar-terms-2027"
+    },
+    {
+      "id": "hk-2027-02-04-1000-lichun-after",
+      "category": "2027-dingwei-lichun-boundary",
+      "location": "Hong Kong (14 min after 2027 Li Chun 09:46:18 UTC+8; solar clock still 09:22:34)",
+      "timeZone": "Asia/Hong_Kong",
+      "utcOffsetMinutes": 480,
+      "longitudeDeg": 114.169,
+      "recordedLocal": "2027-02-04T10:00:00",
+      "expectedApparentSolarClock": "09:22:34",
+      "expectedPillars": { "year": "丁未", "month": "壬寅", "day": "甲寅", "hour": "己巳" },
+      "referenceUrl": "https://nextmove.im/solar-terms#solar-terms-2027"
+    },
+    {
+      "id": "ny-2027-02-03-2030-lichun-before",
+      "category": "2027-dingwei-cross-date-nyc",
+      "location": "New York (16 min before 2027 Li Chun 20:46:18 EST on Feb 3)",
+      "timeZone": "America/New_York",
+      "utcOffsetMinutes": -300,
+      "longitudeDeg": -74.006,
+      "recordedLocal": "2027-02-03T20:30:00",
+      "expectedApparentSolarClock": "20:19:52",
+      "expectedPillars": { "year": "丙午", "month": "辛丑", "day": "癸丑", "hour": "壬戌" },
+      "referenceUrl": "https://nextmove.im/methodology/benchmark"
+    },
+    {
+      "id": "ny-2027-02-03-2100-lichun-after",
+      "category": "2027-dingwei-cross-date-nyc",
+      "location": "New York (14 min after 2027 Li Chun 20:46:18 EST — Ding-Wei starts Feb 3 evening, 3 days before CNY Feb 6)",
+      "timeZone": "America/New_York",
+      "utcOffsetMinutes": -300,
+      "longitudeDeg": -74.006,
+      "recordedLocal": "2027-02-03T21:00:00",
+      "expectedApparentSolarClock": "20:49:52",
+      "expectedPillars": { "year": "丁未", "month": "壬寅", "day": "癸丑", "hour": "壬戌" },
+      "referenceUrl": "https://nextmove.im/methodology/benchmark"
     }
   ]
 }

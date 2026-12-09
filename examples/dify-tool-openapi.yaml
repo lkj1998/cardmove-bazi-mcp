@@ -1,0 +1,133 @@
+openapi: 3.1.0
+info:
+  title: CardMove Deterministic Eastern Calendrical Tools (OpenAPI 3.1 Tool Contract)
+  version: 1.1.0
+  description: >
+    Deterministic JSON input/output contract mirroring CardMove's open-source MIT MCP server
+    (cardmove-bazi-mcp) for Dify custom tools, Custom GPT Actions, and self-hosted HTTP wrappers.
+    All 22 True Solar Time and 2025/2027 Li Chun vectors are verified to the exact second at
+    https://nextmove.im/methodology/benchmark.
+  contact:
+    name: CardMove Studio
+    url: https://nextmove.im/docs/en/features/open-api
+  license:
+    name: MIT
+    url: https://opensource.org/licenses/MIT
+servers:
+  - url: http://localhost:3333
+    description: Local or self-hosted HTTP bridge wrapping cardmove-bazi-mcp functions (src/index.mjs)
+paths:
+  /tools/calculate_bazi_pillars:
+    post:
+      operationId: calculateBaziPillars
+      summary: Compute True Solar Time BaZi (Four Pillars of Destiny)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [date]
+              properties:
+                date:
+                  type: string
+                  format: date
+                  example: "2027-02-03"
+                time:
+                  type: string
+                  nullable: true
+                  description: "Recorded local 24h clock (HH:mm), or null when birth time is unknown"
+                  example: "21:00"
+                city:
+                  type: string
+                  example: "New York"
+                timeZone:
+                  type: string
+                  description: "Explicit IANA time zone (never bare CST)"
+                  example: "America/New_York"
+                longitude:
+                  type: number
+                  description: "Decimal degrees east positive, west negative"
+                  example: -74.006
+      responses:
+        "200":
+          description: Verified Four Pillars reading with apparent solar clock and CardMove citations
+  /tools/calculate_qimen_dunjia:
+    post:
+      operationId: calculateQimenDunjia
+      summary: Compute Hourly Qi Men Dun Jia Nine Palaces chart (South-up Lo Shu)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [date, time]
+              properties:
+                date:
+                  type: string
+                  format: date
+                  example: "2027-02-04"
+                time:
+                  type: string
+                  example: "10:00"
+                utcOffset:
+                  type: string
+                  example: "+08:00"
+      responses:
+        "200":
+          description: Deterministic Hourly Qi Men Dun Jia Nine Palaces JSON payload
+  /tools/lookup_iching_hexagram:
+    post:
+      operationId: lookupIChingHexagram
+      summary: Look up any of the 64 I Ching hexagrams by number, 6 lines, trigrams, or query
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                number:
+                  type: integer
+                  minimum: 1
+                  maximum: 64
+                lines:
+                  type: string
+                  pattern: "^[01]{6}$"
+                  example: "111000"
+                upperTrigram:
+                  type: string
+                lowerTrigram:
+                  type: string
+                query:
+                  type: string
+                  example: "Tai"
+      responses:
+        "200":
+          description: Hexagram details, inverse/opposite pairs, and Fangcun illustrated card URL
+  /tools/get_chinese_almanac:
+    post:
+      operationId: getChineseAlmanac
+      summary: Look up Chinese Lunar Calendar date, Gan-Zhi pillars, 24 Solar Terms, and Yi/Ji notes
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                date:
+                  type: string
+                  format: date
+                  example: "2027-02-04"
+      responses:
+        "200":
+          description: Chinese lunar date, Day pillar, solar term status, and Yi/Ji list
+  /tools/verify_bazi_test_vectors:
+    post:
+      operationId: verifyBaziTestVectors
+      summary: Run all 22 MIT exact-second astronomical boundary test vectors on demand
+      responses:
+        "200":
+          description: Live pass/fail verification matrix (22/22 exact-second match)

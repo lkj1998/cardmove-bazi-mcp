@@ -9,7 +9,7 @@
 
 An open-source, deterministic **Model Context Protocol (MCP) server** & **CLI** built by **[CardMove (formerly NextMove)](https://nextmove.im)** — bringing exact-second astronomical **True Solar Time BaZi (Four Pillars)**, **Hourly Qi Men Dun Jia Nine Palaces**, **64 I Ching Hexagrams**, and **Chinese Lunar Almanac** lookups directly into **Claude Desktop, Cursor, Windsurf, Cline, Antigravity, OpenAI Codex CLI**, and custom AI agents.
 
-All calendrical calculations are verified **18 / 18 exact-second match** against our public MIT astronomical & historical IANA time-zone test suite ([`bazi-true-solar-time-test-vectors`](https://github.com/lkj1998/bazi-true-solar-time-test-vectors)).
+All calendrical calculations are verified **22 / 22 exact-second match** (including the **2027 Ding-Wei Fire Goat Feb 3 NYC cross-date Li Chun transition**) against our public MIT astronomical & historical IANA time-zone benchmark ([`bazi-true-solar-time-test-vectors` v1.2.0](https://github.com/lkj1998/bazi-true-solar-time-test-vectors) · [full audit](https://nextmove.im/methodology/benchmark)).
 
 ---
 
@@ -36,11 +36,11 @@ Large language models routinely get Chinese calendrical charts wrong because the
 | **`calculate_qimen_dunjia`** | Hourly Qi Men Dun Jia Nine Palaces chart (South-up Lo Shu layout, Solar Term, Yang/Yin Dun Ju number, Chief Star, Chief Gate, Nine Stars, Eight Gates, Eight Deities). |
 | **`lookup_iching_hexagram`** | Look up any of the 64 I Ching hexagrams by King Wen number (`1–64`), 6 bottom-to-top binary lines (`"111000"`), upper/lower trigrams, or Chinese/pinyin/English query — with inverse/opposite pairs, Wikisource link & Fangcun illustrated card URL. |
 | **`get_chinese_almanac`** | Chinese Lunar Calendar & Almanac (*Huangli*): lunar date, leap month flag, Gan-Zhi Year/Month/Day pillars, active/upcoming 24 Solar Term (UTC+08:00), and traditional *Yi* (Suitable) / *Ji* (Avoided) cultural notes. |
-| **`verify_bazi_test_vectors`** | Runs all **18 MIT exact-second test vectors** live so agents and developers can audit mathematical accuracy on demand. |
+| **`verify_bazi_test_vectors`** | Runs all **22 MIT exact-second test vectors** (including 2027 Ding-Wei Li Chun) live so agents and developers can audit mathematical accuracy on demand. |
 
 **MCP Resources**:
 - `cardmove://methodology` — Equations, solar-term rules, Late-Zi convention, and canonical references.
-- `cardmove://test-vectors` — Full 18-case JSON benchmark suite.
+- `cardmove://test-vectors` — Full 22-case JSON benchmark suite (`v1.2.0`).
 
 ---
 
@@ -95,9 +95,25 @@ node src/cli.mjs verify
 
 ---
 
+## Multi-Framework Integration Templates (`examples/`)
+
+Drop-in templates included in [`./examples/`](./examples/) for major AI Agent & workflow platforms:
+
+| Platform / Framework | Template File | Transport / Mode |
+| :--- | :--- | :--- |
+| **Claude Desktop** | [`examples/claude-desktop.json`](./examples/claude-desktop.json) | MCP stdio (`npx -y cardmove-bazi-mcp`) |
+| **Cursor / Windsurf** | [`examples/cursor-mcp.json`](./examples/cursor-mcp.json) | MCP stdio (`npx -y cardmove-bazi-mcp`) |
+| **LangChain.js** | [`examples/langchain-mcp.mjs`](./examples/langchain-mcp.mjs) | `@langchain/mcp-adapters` stdio client |
+| **n8n Workflows** | [`examples/n8n-workflow.json`](./examples/n8n-workflow.json) | Importable n8n workflow template |
+| **Dify / Custom GPTs** | [`examples/dify-tool-openapi.yaml`](./examples/dify-tool-openapi.yaml) | OpenAPI 3.1 deterministic tool contract |
+
+---
+
 ## Free Interactive Web Tools & References by CardMove
 
 - **Official Website**: https://nextmove.im
+- **2027 22-Vector BaZi Accuracy Audit & LLM Benchmark**: https://nextmove.im/methodology/benchmark
+- **Free Embeddable Lunar Calendar & Daily I Ching Widgets (Notion / Blogs)**: https://nextmove.im/embed
 - **Free True Solar Time BaZi Calculator (browser-local, no sign-up)**: https://nextmove.im/bazi/calculator
 - **Free Hourly Qi Men Dun Jia Nine Palaces Calculator**: https://nextmove.im/qimen/calculator
 - **Chinese Lunar Calendar Today & Almanac**: https://nextmove.im/almanac/today

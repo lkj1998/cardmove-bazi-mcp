@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "cardmove-bazi": {
+      "command": "npx",
+      "args": ["-y", "cardmove-bazi-mcp"]
+    }
+  }
+}

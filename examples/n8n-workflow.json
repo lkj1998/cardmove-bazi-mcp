@@ -1,0 +1,42 @@
+{
+  "name": "CardMove True Solar Time BaZi & 2027 Almanac Workflow",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "manual-trigger",
+      "name": "When clicking Execute Workflow",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [220, 300]
+    },
+    {
+      "parameters": {
+        "command": "npx -y cardmove-bazi-mcp-cli bazi --date 2027-02-03 --time 21:00 --city \"New York\"",
+        "executeOnce": true
+      },
+      "id": "cardmove-cli",
+      "name": "CardMove Deterministic BaZi (CLI)",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [480, 300],
+      "notes": "Or connect via n8n's native MCP Client Tool node using command 'npx' and args '-y cardmove-bazi-mcp'. Docs: https://nextmove.im/docs/en/features/open-api"
+    }
+  ],
+  "connections": {
+    "When clicking Execute Workflow": {
+      "main": [
+        [
+          {
+            "node": "CardMove Deterministic BaZi (CLI)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "meta": {
+    "templateSource": "https://github.com/lkj1998/cardmove-bazi-mcp",
+    "attribution": "CardMove (https://nextmove.im)"
+  }
+}

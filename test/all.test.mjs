@@ -11,10 +11,10 @@ import { getAllHexagrams, lookupIChingHexagram } from "../src/iching.mjs";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const SERVER_PATH = path.join(__dirname, "..", "src", "server.mjs");
 
-test("verifies all 18 MIT BaZi True Solar Time & solar-term vectors to the exact second and all 4 pillars", () => {
+test("verifies all 22 MIT BaZi True Solar Time & 2025/2027 solar-term vectors to the exact second and all 4 pillars", () => {
   const report = runBaziTestVectors();
-  assert.equal(report.total, 18);
-  assert.equal(report.passed, 18, JSON.stringify(report.results.filter((r) => !r.passed), null, 2));
+  assert.equal(report.total, 22);
+  assert.equal(report.passed, 22, JSON.stringify(report.results.filter((r) => !r.passed), null, 2));
   assert.equal(report.failed, 0);
   assert.equal(report.allPassed, true);
 });
