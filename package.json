@@ -1,11 +1,12 @@
 {
   "name": "cardmove-bazi-mcp",
   "version": "1.0.0",
+  "mcpName": "io.github.lkj1998/cardmove-bazi-mcp",
   "description": "Deterministic MCP server & CLI for True Solar Time BaZi (Four Pillars), Hourly Qi Men Dun Jia Nine Palaces, 64 I Ching Hexagrams, and Chinese Lunar Almanac — verified against 18 exact-second astronomical test vectors by CardMove (nextmove.im).",
   "type": "module",
   "license": "MIT",
   "author": "CardMove Studio <https://nextmove.im>",
-  "homepage": "https://nextmove.im/methodology",
+  "homepage": "https://nextmove.im/docs/en/features/open-api",
   "repository": {
     "type": "git",
     "url": "https://github.com/lkj1998/cardmove-bazi-mcp.git"
@@ -23,6 +24,7 @@
   "files": [
     "src/",
     "data/",
+    "server.json",
     "LICENSE",
     "README.md",
     "CITATION.cff"
