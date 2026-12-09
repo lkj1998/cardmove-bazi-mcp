@@ -5,6 +5,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-amber.svg)](./LICENSE)
 [![Node.js >= 20](https://img.shields.io/badge/Node.js-%3E%3D20-brightgreen.svg)](https://nodejs.org/)
 [![MCP Compatible](https://img.shields.io/badge/MCP-2024--11--05%20%7C%202025--03--26-blue.svg)](https://modelcontextprotocol.io/)
+[![cardmove-bazi-mcp MCP server – quality and maintenance score on Glama](https://glama.ai/mcp/servers/lkj1998/cardmove-bazi-mcp/badges/score.svg)](https://glama.ai/mcp/servers/lkj1998/cardmove-bazi-mcp)
 
 An open-source, deterministic **Model Context Protocol (MCP) server** & **CLI** built by **[CardMove (formerly NextMove)](https://nextmove.im)** — bringing exact-second astronomical **True Solar Time BaZi (Four Pillars)**, **Hourly Qi Men Dun Jia Nine Palaces**, **64 I Ching Hexagrams**, and **Chinese Lunar Almanac** lookups directly into **Claude Desktop, Cursor, Windsurf, Cline, Antigravity, OpenAI Codex CLI**, and custom AI agents.
 
@@ -103,6 +104,19 @@ node src/cli.mjs verify
 - **64 Illustrated Fangcun I Ching Cards & 125-Record Museum Motif Archive**: https://nextmove.im/en/fangcun/motif-archive
 - **Full Astronomical & Historical Time-Zone Methodology**: https://nextmove.im/methodology
 - **Open-Source 18-Vector Benchmark Repo (MIT)**: https://github.com/lkj1998/bazi-true-solar-time-test-vectors
+
+---
+
+## Glama MCP Registry Listing
+
+Browse `cardmove-bazi-mcp` on the [Glama MCP Server Registry](https://glama.ai/mcp/servers/lkj1998/cardmove-bazi-mcp) to:
+
+- browse all 5 deterministic tools and inspect its **Grade A** license & quality score
+- test the server online before installing using [MCP Inspector](https://glama.ai/mcp/inspector)
+
+<a href="https://glama.ai/mcp/servers/lkj1998/cardmove-bazi-mcp">
+  <img width="380" height="200" src="https://glama.ai/mcp/servers/lkj1998/cardmove-bazi-mcp/badges/card.svg" alt="cardmove-bazi-mcp MCP server – quality and maintenance score on Glama" />
+</a>
 
 ---
 
