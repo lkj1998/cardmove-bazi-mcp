@@ -1,0 +1,20 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-07-09/server.schema.json",
+  "name": "im.nextmove/cardmove-bazi-mcp",
+  "description": "Deterministic True Solar Time BaZi (Four Pillars), Hourly Qi Men Dun Jia Nine Palaces, 64 I Ching Hexagrams & Chinese Lunar Almanac MCP server — verified 18/18 exact-second by CardMove (nextmove.im).",
+  "repository": {
+    "url": "https://github.com/lkj1998/cardmove-bazi-mcp",
+    "source": "github"
+  },
+  "version": "1.0.0",
+  "packages": [
+    {
+      "registry_type": "npm",
+      "identifier": "cardmove-bazi-mcp",
+      "version": "1.0.0",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

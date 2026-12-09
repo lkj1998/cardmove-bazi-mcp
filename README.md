@@ -1,0 +1,112 @@
+# CardMove BaZi, Qi Men Dun Jia, I Ching & Chinese Almanac MCP Server
+
+> **Stop LLMs from hallucinating BaZi charts, Qi Men Dun Jia Nine Palaces, I Ching hexagrams, and Chinese Lunar dates.**
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-amber.svg)](./LICENSE)
+[![Node.js >= 20](https://img.shields.io/badge/Node.js-%3E%3D20-brightgreen.svg)](https://nodejs.org/)
+[![MCP Compatible](https://img.shields.io/badge/MCP-2024--11--05%20%7C%202025--03--26-blue.svg)](https://modelcontextprotocol.io/)
+
+An open-source, deterministic **Model Context Protocol (MCP) server** & **CLI** built by **[CardMove (formerly NextMove)](https://nextmove.im)** — bringing exact-second astronomical **True Solar Time BaZi (Four Pillars)**, **Hourly Qi Men Dun Jia Nine Palaces**, **64 I Ching Hexagrams**, and **Chinese Lunar Almanac** lookups directly into **Claude Desktop, Cursor, Windsurf, Cline, Antigravity, OpenAI Codex CLI**, and custom AI agents.
+
+All calendrical calculations are verified **18 / 18 exact-second match** against our public MIT astronomical & historical IANA time-zone test suite ([`bazi-true-solar-time-test-vectors`](https://github.com/lkj1998/bazi-true-solar-time-test-vectors)).
+
+---
+
+## Why Use This MCP Server?
+
+Large language models routinely get Chinese calendrical charts wrong because they treat civil clock time as solar time, confuse Lunar New Year with *Li Chun*, or invent a 12:00 noon Hour pillar when birth time is unknown.
+
+| Edge Case | What Naive LLMs & Apps Do | What `cardmove-bazi-mcp` Guarantees |
+| :--- | :--- | :--- |
+| **Tokyo vs. Seoul (`UTC+09:00`)** | Outputs the same *Wu* (午) Hour pillar for `2024-03-20 11:15` | Computes exact longitude + Equation of Time (`11:25:57` `戊午` vs. `10:35:05` `丁巳` — **51 min apart**) |
+| **Li Chun (*Start of Spring*) Boundary** | Switches Year on Lunar New Year or double-applies longitude to solar terms | Evaluates exact global astronomical *Li Chun* & 12 alternating *Jie* instants (`2025-02-03 21:45` `甲辰 丁丑` → `22:45` `乙巳 戊寅`) |
+| **Unknown Birth Time** | Silently substitutes `12:00` noon and hallucinates a Day Master / Hour pillar | Compares earliest and latest legal instants of the civil day; confirms **only** invariant pillars (`null` for uncertain ones) |
+| **DST Fallback Repeated Hours** | Silently guesses one offset on fall-back night | Detects repeated local wall times (e.g., New York `2025-11-02 01:30` EDT vs. EST) and returns **both** valid charts (`丙子` & `丁丑`) |
+| **Ambiguous `CST` Abbreviation** | Silently guesses China or North America | Explicitly rejects bare `CST` in favor of IANA identifiers (`Asia/Shanghai` vs. `America/Chicago`) |
+| **Hourly Qi Men Dun Jia** | Hallucinates palace rotation or Center 5 placement | Deterministic Chai Bu Ju rotating-plate Nine Palaces (`Yang Dun` / `Yin Dun`, Center 5 lodges in Kun 2, citing *Dunjia Yanyi* & HKO) |
+
+---
+
+## 5 MCP Tools + 2 Resources
+
+| Tool | Description |
+| :--- | :--- |
+| **`calculate_bazi_pillars`** | True Solar Time BaZi Four Pillars, Day Master, Ten Gods (*Shi Shen*), 20 global city presets + arbitrary decimal longitude & IANA zone, unknown birth time invariant mode, and DST fallback dual-chart output. |
+| **`calculate_qimen_dunjia`** | Hourly Qi Men Dun Jia Nine Palaces chart (South-up Lo Shu layout, Solar Term, Yang/Yin Dun Ju number, Chief Star, Chief Gate, Nine Stars, Eight Gates, Eight Deities). |
+| **`lookup_iching_hexagram`** | Look up any of the 64 I Ching hexagrams by King Wen number (`1–64`), 6 bottom-to-top binary lines (`"111000"`), upper/lower trigrams, or Chinese/pinyin/English query — with inverse/opposite pairs, Wikisource link & Fangcun illustrated card URL. |
+| **`get_chinese_almanac`** | Chinese Lunar Calendar & Almanac (*Huangli*): lunar date, leap month flag, Gan-Zhi Year/Month/Day pillars, active/upcoming 24 Solar Term (UTC+08:00), and traditional *Yi* (Suitable) / *Ji* (Avoided) cultural notes. |
+| **`verify_bazi_test_vectors`** | Runs all **18 MIT exact-second test vectors** live so agents and developers can audit mathematical accuracy on demand. |
+
+**MCP Resources**:
+- `cardmove://methodology` — Equations, solar-term rules, Late-Zi convention, and canonical references.
+- `cardmove://test-vectors` — Full 18-case JSON benchmark suite.
+
+---
+
+## Quick Start (Claude Desktop, Cursor, Windsurf, Codex CLI)
+
+### 1. Clone & Install (Node.js 20+)
+
+```bash
+git clone https://github.com/lkj1998/cardmove-bazi-mcp.git
+cd cardmove-bazi-mcp
+npm install
+npm test
+```
+
+### 2. Add to MCP Client Configuration
+
+Add this entry to your `claude_desktop_config.json`, `.cursor/mcp.json`, or MCP client config:
+
+```json
+{
+  "mcpServers": {
+    "cardmove-bazi": {
+      "command": "node",
+      "args": ["/absolute/path/to/cardmove-bazi-mcp/src/server.mjs"]
+    }
+  }
+}
+```
+
+### 3. Standalone CLI Examples
+
+```bash
+# Compare Tokyo vs. Seoul at the exact same civil clock time
+node src/cli.mjs bazi --date 2024-03-20 --time 11:15 --city Tokyo
+node src/cli.mjs bazi --date 2024-03-20 --time 11:15 --city Seoul
+
+# Unknown birth time (never guesses 12:00 noon)
+node src/cli.mjs bazi --date 2025-07-10 --city "New York"
+
+# Hourly Qi Men Dun Jia Nine Palaces
+node src/cli.mjs qimen --date 2025-02-03 --time 22:30 --offset +08:00
+
+# I Ching Hexagram lookup by 6 bottom-to-top lines
+node src/cli.mjs iching --lines 111000
+
+# Today's Chinese Lunar Calendar & Almanac
+node src/cli.mjs almanac
+
+# Run all 18 exact-second test vectors
+node src/cli.mjs verify
+```
+
+---
+
+## Free Interactive Web Tools & References by CardMove
+
+- **Official Website**: https://nextmove.im
+- **Free True Solar Time BaZi Calculator (browser-local, no sign-up)**: https://nextmove.im/bazi/calculator
+- **Free Hourly Qi Men Dun Jia Nine Palaces Calculator**: https://nextmove.im/qimen/calculator
+- **Chinese Lunar Calendar Today & Almanac**: https://nextmove.im/almanac/today
+- **64 Illustrated Fangcun I Ching Cards & 125-Record Museum Motif Archive**: https://nextmove.im/en/fangcun/motif-archive
+- **Full Astronomical & Historical Time-Zone Methodology**: https://nextmove.im/methodology
+- **Open-Source 18-Vector Benchmark Repo (MIT)**: https://github.com/lkj1998/bazi-true-solar-time-test-vectors
+
+---
+
+## Citation & License
+
+Machine-readable citation metadata is provided in [`CITATION.cff`](./CITATION.cff).  
+MIT © CardMove Studio (`https://nextmove.im`) — provided for cultural education, software verification, and personal reflection.

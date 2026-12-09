@@ -1,0 +1,56 @@
+{
+  "name": "cardmove-bazi-mcp",
+  "version": "1.0.0",
+  "description": "Deterministic MCP server & CLI for True Solar Time BaZi (Four Pillars), Hourly Qi Men Dun Jia Nine Palaces, 64 I Ching Hexagrams, and Chinese Lunar Almanac — verified against 18 exact-second astronomical test vectors by CardMove (nextmove.im).",
+  "type": "module",
+  "license": "MIT",
+  "author": "CardMove Studio <https://nextmove.im>",
+  "homepage": "https://nextmove.im/methodology",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/lkj1998/cardmove-bazi-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/lkj1998/cardmove-bazi-mcp/issues"
+  },
+  "bin": {
+    "cardmove-bazi-mcp": "./src/server.mjs",
+    "cardmove-bazi": "./src/cli.mjs"
+  },
+  "exports": {
+    ".": "./src/index.mjs"
+  },
+  "files": [
+    "src/",
+    "data/",
+    "LICENSE",
+    "README.md",
+    "CITATION.cff"
+  ],
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "bazi",
+    "four-pillars",
+    "true-solar-time",
+    "equation-of-time",
+    "qimen-dunjia",
+    "i-ching",
+    "chinese-calendar",
+    "lunar-almanac",
+    "solar-terms",
+    "iana-timezone",
+    "cardmove"
+  ],
+  "scripts": {
+    "start": "node src/server.mjs",
+    "test": "node --test test/all.test.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {
+    "lunar-typescript": "^1.7.6"
+  }
+}

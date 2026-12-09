@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use cardmove-bazi-mcp in your AI agents, software, or benchmarks, please cite this repository."
+type: software
+title: "CardMove BaZi, Qi Men Dun Jia, I Ching & Chinese Almanac MCP Server"
+version: "1.0.0"
+date-released: "2026-12-09"
+license: MIT
+repository-code: "https://github.com/lkj1998/cardmove-bazi-mcp"
+url: "https://nextmove.im/methodology"
+authors:
+  - name: "CardMove Studio"
+    website: "https://nextmove.im"
+keywords:
+  - mcp
+  - mcp-server
+  - bazi
+  - true-solar-time
+  - qimen-dunjia
+  - i-ching
+  - chinese-calendar
+  - solar-terms
+abstract: "Deterministic MIT-licensed Model Context Protocol (MCP) server and CLI for True Solar Time BaZi (Four Pillars), Hourly Qi Men Dun Jia Nine Palaces, 64 I Ching Hexagrams, and Chinese Lunar Almanac lookups, verified against 18 exact-second astronomical test vectors by CardMove (https://nextmove.im)."
