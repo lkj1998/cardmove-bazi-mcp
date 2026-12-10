@@ -90,7 +90,7 @@ node src/cli.mjs iching --lines 111000
 # Today's Chinese Lunar Calendar & Almanac
 node src/cli.mjs almanac
 
-# Run all 18 exact-second test vectors
+# Run all 22 exact-second test vectors
 node src/cli.mjs verify
 ```
 
@@ -113,7 +113,9 @@ Drop-in templates included in [`./examples/`](./examples/) for major AI Agent & 
 ## Free Interactive Web Tools & References by CardMove
 
 - **Official Website**: https://nextmove.im
-- **2027 22-Vector BaZi Accuracy Audit & LLM Benchmark**: https://nextmove.im/methodology/benchmark
+- **2027 22-Vector BaZi Accuracy Audit & LLM Benchmark (CERN Zenodo DOI `10.5281/zenodo.25019485`)**: https://nextmove.im/methodology/benchmark
+- **2027 Fire Goat (Ding-Wei) & Period 9 Readiness Check (EN / JA / KO)**: https://nextmove.im/bazi/2027-fire-goat · [日本語](https://nextmove.im/ja/shichuu-suimei/2027-fire-goat) · [한국어](https://nextmove.im/ko/saju/2027-fire-goat)
+- **Interactive 1970–2030 Li Chun vs. Lunar New Year Zodiac Boundary Checker**: https://nextmove.im/learn/en/wuxing/11-chinese-zodiac-bazi-year
 - **Free Embeddable Lunar Calendar & Daily I Ching Widgets (Notion / Blogs)**: https://nextmove.im/embed
 - **Free True Solar Time BaZi Calculator (browser-local, no sign-up)**: https://nextmove.im/bazi/calculator
 - **Free Hourly Qi Men Dun Jia Nine Palaces Calculator**: https://nextmove.im/qimen/calculator
