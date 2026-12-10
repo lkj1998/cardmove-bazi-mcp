@@ -3,6 +3,7 @@
 > **Stop LLMs from hallucinating BaZi charts, Qi Men Dun Jia Nine Palaces, I Ching hexagrams, and Chinese Lunar dates.**
 
 [![npm version](https://img.shields.io/npm/v/cardmove-bazi-mcp.svg?color=cb3837)](https://www.npmjs.com/package/cardmove-bazi-mcp)
+[![Official MCP Registry](https://img.shields.io/badge/Official%20MCP%20Registry-active%20v1.1.0-1f6feb)](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.lkj1998%2Fcardmove-bazi-mcp/versions/latest)
 [![License: MIT](https://img.shields.io/badge/License-MIT-amber.svg)](./LICENSE)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25019485.svg)](https://doi.org/10.5281/zenodo.25019485)
 [![Node.js >= 20](https://img.shields.io/badge/Node.js-%3E%3D20-brightgreen.svg)](https://nodejs.org/)
@@ -131,6 +132,7 @@ Drop-in templates included in [`./examples/`](./examples/) for major AI Agent & 
 - **Full Astronomical & Historical Time-Zone Methodology**: https://nextmove.im/methodology
 - **Open-Source 22-Vector Benchmark Repo (MIT, v1.2.0)**: https://github.com/lkj1998/bazi-true-solar-time-test-vectors
 - **npm Package (`cardmove-bazi-mcp@1.1.0`)**: https://www.npmjs.com/package/cardmove-bazi-mcp
+- **Official MCP Registry (`io.github.lkj1998/cardmove-bazi-mcp`)**: https://registry.modelcontextprotocol.io/v0.1/servers/io.github.lkj1998%2Fcardmove-bazi-mcp/versions/latest
 
 ---
 
