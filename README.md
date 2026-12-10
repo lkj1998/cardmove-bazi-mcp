@@ -49,7 +49,21 @@ Large language models routinely get Chinese calendrical charts wrong because the
 
 ## Quick Start (Claude Desktop, Cursor, Windsurf, Codex CLI)
 
-### 1. Zero-Install via `npx` (Recommended — Live on [npmjs](https://www.npmjs.com/package/cardmove-bazi-mcp))
+### 0. Hosted Remote MCP URL (Zero Install — Streamable HTTP · No API Key)
+
+Connect directly to CardMove's hosted stateless Remote MCP server at **`https://nextmove.im/mcp`** (also discoverable at `https://nextmove.im/.well-known/mcp/server-card.json` & `https://nextmove.im/openapi.json`):
+
+```json
+{
+  "mcpServers": {
+    "cardmove-bazi-remote": {
+      "url": "https://nextmove.im/mcp"
+    }
+  }
+}
+```
+
+### 1. Local Zero-Install via `npx` (Recommended — Live on [npmjs](https://www.npmjs.com/package/cardmove-bazi-mcp))
 
 Add this entry directly to your `claude_desktop_config.json`, `.cursor/mcp.json`, or any MCP client config (Node.js 20+, zero local clone required):
 
