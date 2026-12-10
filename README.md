@@ -9,8 +9,9 @@
 [![Node.js >= 20](https://img.shields.io/badge/Node.js-%3E%3D20-brightgreen.svg)](https://nodejs.org/)
 [![MCP Compatible](https://img.shields.io/badge/MCP-2024--11--05%20%7C%202025--03--26-blue.svg)](https://modelcontextprotocol.io/)
 [![cardmove-bazi-mcp MCP server – quality and maintenance score on Glama](https://glama.ai/mcp/servers/lkj1998/cardmove-bazi-mcp/badges/score.svg)](https://glama.ai/mcp/servers/lkj1998/cardmove-bazi-mcp)
+[![CardMove Remote MCP connector on Glama](https://glama.ai/mcp/connectors/im.nextmove/card-move-ba-zi-qi-men-i-ching-and-almanac/badges/score.svg)](https://glama.ai/mcp/connectors/im.nextmove/card-move-ba-zi-qi-men-i-ching-and-almanac)
 
-An open-source, deterministic **Model Context Protocol (MCP) server** & **CLI** built by **[CardMove (formerly NextMove)](https://nextmove.im)** — bringing exact-second astronomical **True Solar Time BaZi (Four Pillars)**, **Hourly Qi Men Dun Jia Nine Palaces**, **64 I Ching Hexagrams**, and **Chinese Lunar Almanac** lookups directly into **Claude Desktop, Cursor, Windsurf, Cline, Antigravity, OpenAI Codex CLI**, and custom AI agents.
+An open-source, deterministic **Model Context Protocol (MCP) server** & **CLI** built by **[CardMove (formerly NextMove)](https://nextmove.im)** — bringing exact-second astronomical **True Solar Time BaZi (Four Pillars)**, **Hourly Qi Men Dun Jia Nine Palaces**, **64 I Ching Hexagrams**, and **Chinese Lunar Almanac** lookups directly into **Claude Desktop, Cursor, Windsurf, Cline, Antigravity, OpenAI Codex CLI**, and custom AI agents. Also available as a **Hosted Remote MCP endpoint (`https://nextmove.im/mcp`)**, **Python SDK (`lkj1998/cardmove-bazi-python`)**, and **4 public JSON datasets (`https://nextmove.im/datasets`)**.
 
 All calendrical calculations are verified **22 / 22 exact-second match** (including the **2027 Ding-Wei Fire Goat Feb 3 NYC cross-date Li Chun transition**) against our public MIT astronomical & historical IANA time-zone benchmark ([`bazi-true-solar-time-test-vectors` v1.2.0](https://github.com/lkj1998/bazi-true-solar-time-test-vectors) · [full audit](https://nextmove.im/methodology/benchmark)).
 
