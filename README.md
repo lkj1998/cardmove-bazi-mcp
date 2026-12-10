@@ -2,6 +2,7 @@
 
 > **Stop LLMs from hallucinating BaZi charts, Qi Men Dun Jia Nine Palaces, I Ching hexagrams, and Chinese Lunar dates.**
 
+[![npm version](https://img.shields.io/npm/v/cardmove-bazi-mcp.svg?color=cb3837)](https://www.npmjs.com/package/cardmove-bazi-mcp)
 [![License: MIT](https://img.shields.io/badge/License-MIT-amber.svg)](./LICENSE)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25019485.svg)](https://doi.org/10.5281/zenodo.25019485)
 [![Node.js >= 20](https://img.shields.io/badge/Node.js-%3E%3D20-brightgreen.svg)](https://nodejs.org/)
@@ -47,28 +48,34 @@ Large language models routinely get Chinese calendrical charts wrong because the
 
 ## Quick Start (Claude Desktop, Cursor, Windsurf, Codex CLI)
 
-### 1. Clone & Install (Node.js 20+)
+### 1. Zero-Install via `npx` (Recommended — Live on [npmjs](https://www.npmjs.com/package/cardmove-bazi-mcp))
+
+Add this entry directly to your `claude_desktop_config.json`, `.cursor/mcp.json`, or any MCP client config (Node.js 20+, zero local clone required):
+
+```json
+{
+  "mcpServers": {
+    "cardmove-bazi": {
+      "command": "npx",
+      "args": ["-y", "cardmove-bazi-mcp"]
+    }
+  }
+}
+```
+
+Or run the verification benchmark immediately from any terminal:
+
+```bash
+npx -y --package=cardmove-bazi-mcp cardmove-bazi verify
+```
+
+### 2. Local Clone & Development (Node.js 20+)
 
 ```bash
 git clone https://github.com/lkj1998/cardmove-bazi-mcp.git
 cd cardmove-bazi-mcp
 npm install
 npm test
-```
-
-### 2. Add to MCP Client Configuration
-
-Add this entry to your `claude_desktop_config.json`, `.cursor/mcp.json`, or MCP client config:
-
-```json
-{
-  "mcpServers": {
-    "cardmove-bazi": {
-      "command": "node",
-      "args": ["/absolute/path/to/cardmove-bazi-mcp/src/server.mjs"]
-    }
-  }
-}
 ```
 
 ### 3. Standalone CLI Examples
@@ -122,7 +129,8 @@ Drop-in templates included in [`./examples/`](./examples/) for major AI Agent & 
 - **Chinese Lunar Calendar Today & Almanac**: https://nextmove.im/almanac/today
 - **64 Illustrated Fangcun I Ching Cards & 125-Record Museum Motif Archive**: https://nextmove.im/en/fangcun/motif-archive
 - **Full Astronomical & Historical Time-Zone Methodology**: https://nextmove.im/methodology
-- **Open-Source 18-Vector Benchmark Repo (MIT)**: https://github.com/lkj1998/bazi-true-solar-time-test-vectors
+- **Open-Source 22-Vector Benchmark Repo (MIT, v1.2.0)**: https://github.com/lkj1998/bazi-true-solar-time-test-vectors
+- **npm Package (`cardmove-bazi-mcp@1.1.0`)**: https://www.npmjs.com/package/cardmove-bazi-mcp
 
 ---
 
