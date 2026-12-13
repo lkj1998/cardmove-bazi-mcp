@@ -6,6 +6,7 @@
 [![Official MCP Registry](https://img.shields.io/badge/Official%20MCP%20Registry-active%20v1.2.0-1f6feb)](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.lkj1998%2Fcardmove-bazi-mcp/versions/latest)
 [![PyPI version](https://img.shields.io/pypi/v/cardmove-bazi.svg)](https://pypi.org/project/cardmove-bazi/)
 [![Hugging Face Datasets](https://img.shields.io/badge/Hugging%20Face-Datasets%20CC--BY--4.0-ffd21e)](https://huggingface.co/datasets/cardmove/eastern-cultural-astronomical-datasets)
+[![Hugging Face Space](https://img.shields.io/badge/Hugging%20Face-Live%20MCP%20Playground-ff9d00)](https://huggingface.co/spaces/cardmove/bazi-qimen-iching-mcp)
 [![License: MIT](https://img.shields.io/badge/License-MIT-amber.svg)](./LICENSE)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25019485.svg)](https://doi.org/10.5281/zenodo.25019485)
 [![Node.js >= 20](https://img.shields.io/badge/Node.js-%3E%3D20-brightgreen.svg)](https://nodejs.org/)
@@ -54,7 +55,7 @@ Large language models routinely get Chinese calendrical charts wrong because the
 
 ### 0. Hosted Remote MCP URL (Zero Install — Streamable HTTP · No API Key)
 
-Connect directly to CardMove's hosted stateless Remote MCP server at **`https://nextmove.im/mcp`** (also discoverable at `https://nextmove.im/.well-known/mcp/server-card.json` & `https://nextmove.im/openapi.json`):
+Connect directly to CardMove's hosted stateless Remote MCP server at **`https://nextmove.im/mcp`** (also discoverable at `https://nextmove.im/.well-known/mcp/server-card.json` & `https://nextmove.im/openapi.json`, or try it live in your browser on **[Hugging Face Spaces](https://huggingface.co/spaces/cardmove/bazi-qimen-iching-mcp)**):
 
 ```json
 {
