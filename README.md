@@ -2,6 +2,8 @@
 
 > **Stop LLMs from hallucinating BaZi charts, Qi Men Dun Jia Nine Palaces, I Ching hexagrams, and Chinese Lunar dates.**
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-lkj1998-cardmove-bazi-mcp-0efb8118/badge.svg)](https://www.tensorblock.co/mcp/servers/github-lkj1998-cardmove-bazi-mcp-0efb8118)
+
 [![npm version](https://img.shields.io/npm/v/cardmove-bazi-mcp.svg?color=cb3837)](https://www.npmjs.com/package/cardmove-bazi-mcp)
 [![Official MCP Registry](https://img.shields.io/badge/Official%20MCP%20Registry-active%20v1.2.0-1f6feb)](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.lkj1998%2Fcardmove-bazi-mcp/versions/latest)
 [![PyPI version](https://img.shields.io/pypi/v/cardmove-bazi.svg)](https://pypi.org/project/cardmove-bazi/)
